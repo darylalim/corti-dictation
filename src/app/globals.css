@@ -1,0 +1,430 @@
+/* Corti brand tokens — grayscale + lime accent, dark mode follows the OS. */
+:root {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 6%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 6%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 6%;
+  --primary: 0 0% 6%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 100%;
+  --secondary-foreground: 0 0% 6%;
+  --accent: 0 0% 98%;
+  --accent-foreground: 222 47% 11%;
+  --muted: 0 0% 98%;
+  --muted-foreground: 0 0% 41%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 93%;
+  --input: 0 0% 90%;
+  --ring: 215 16% 47%;
+  --radius: 0.5rem;
+  --variant-error-bg: 0 100% 97%;
+  --variant-error-border: 0 93% 86%;
+  --variant-error-text: 0 72% 37%;
+  --corti-lime: 77 94% 53%; /* #b8f818 */
+  --corti-lime-foreground: 0 0% 6%;
+  --shadow: 0 0% 0% / 0.14;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 90%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 90%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 90%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 6%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 0 0% 90%;
+    --accent: 0 0% 16%;
+    --accent-foreground: 0 0% 90%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 65%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 25%;
+    --input: 0 0% 25%;
+    --ring: 0 0% 100%;
+    --variant-error-bg: 0 60% 9%;
+    --variant-error-border: 0 52% 28%;
+    --variant-error-text: 0 68% 82%;
+    /* Deeper alpha so elevation still reads on a 6%-lightness background. */
+    --shadow: 0 0% 0% / 0.55;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* ---- Header ---- */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 56px;
+  flex-shrink: 0;
+  padding: 0 20px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.brand-logo {
+  display: block;
+  height: 24px;
+  width: auto;
+}
+
+@media (prefers-color-scheme: dark) {
+  .brand-logo {
+    filter: invert(1);
+  }
+}
+
+.header-divider {
+  width: 1px;
+  height: 22px;
+  background: hsl(var(--border));
+}
+
+.app-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.header-note {
+  font-size: 13px;
+  color: hsl(var(--muted-foreground));
+}
+
+.header-meta {
+  margin-left: auto;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+
+/* ---- SOAP grid — all four sections always visible ---- */
+
+.grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+  padding: 14px 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card.active {
+  border-color: hsl(var(--corti-lime));
+  box-shadow: 0 0 0 1px hsl(var(--corti-lime));
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid hsl(var(--muted-foreground));
+  flex-shrink: 0;
+}
+
+.card.active .dot {
+  background: hsl(var(--corti-lime));
+  border-color: hsl(var(--corti-lime));
+}
+
+.card-title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+
+.card.active .card-title {
+  color: hsl(var(--foreground));
+}
+
+.rec-dot {
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: hsl(var(--destructive));
+  animation: rec-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes rec-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.card textarea {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 4px 14px 8px;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: hsl(var(--foreground));
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.card textarea::placeholder {
+  color: hsl(var(--muted-foreground));
+  opacity: 0.55;
+}
+
+/* Clips at the start side (flex-end), so the newest words — the ones being
+   spoken right now — stay pinned to the visible right edge. */
+.interim {
+  display: flex;
+  justify-content: flex-end;
+  min-height: 26px;
+  padding: 0 14px 8px;
+  font-size: 13px;
+  font-style: italic;
+  color: hsl(var(--muted-foreground));
+  overflow: hidden;
+}
+
+.interim-text {
+  white-space: nowrap;
+}
+
+/* ---- Footer status bar ---- */
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  flex-shrink: 0;
+  padding: 10px 20px;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.commands-wrap {
+  position: relative;
+}
+
+.commands-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  background: hsl(var(--secondary));
+  border: 1px solid hsl(var(--input));
+  border-radius: calc(var(--radius) - 2px);
+  cursor: pointer;
+}
+
+.commands-btn:hover {
+  background: hsl(var(--accent));
+}
+
+.commands-btn:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 1px;
+}
+
+.commands-pop {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  width: 380px;
+  padding: 14px 16px;
+  background: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px hsl(var(--shadow));
+  z-index: 50;
+}
+
+.commands-pop h3 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+
+.cmd-group {
+  margin-bottom: 10px;
+}
+
+.cmd-group:last-child {
+  margin-bottom: 0;
+}
+
+.cmd-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  font-size: 13px;
+}
+
+.cmd-phrase {
+  font-weight: 600;
+}
+
+.cmd-desc {
+  color: hsl(var(--muted-foreground));
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: hsl(var(--muted-foreground));
+}
+
+.status strong {
+  color: hsl(var(--foreground));
+  font-weight: 700;
+}
+
+.cmd-flash {
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  background: hsl(var(--accent));
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Stays mounted as a live region; collapses visually when there is no
+   confirmation to show. */
+.cmd-flash:empty {
+  padding: 0;
+  border: 0;
+}
+
+.error-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  background: hsl(var(--variant-error-bg));
+  border: 1px solid hsl(var(--variant-error-border));
+  color: hsl(var(--variant-error-text));
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.error-strip span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.error-dismiss {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.credits {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.credits-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+
+.credits-value {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 14px;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
